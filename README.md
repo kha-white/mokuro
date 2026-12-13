@@ -90,6 +90,16 @@ You can process all volumes by running:
 mokuro --parent_dir manga_title/
 ```
 
+### Using a CBZ archive with the reader
+
+To generate reader data without leaving an extracted folder next to the archive, run:
+
+```bash
+mokuro "vol1.cbz" --legacy_html False
+```
+
+Keep `vol1.cbz` and `vol1.mokuro` together when moving the volume. The reader needs both files. Legacy HTML is enabled by default and requires an extracted folder, so it forces extraction even when you omit `--unzip`.
+
 ## Other options
 
 ```
@@ -100,7 +110,7 @@ mokuro --parent_dir manga_title/
 --ignore_errors: Continue processing volumes even if an error occurs.
 --no_cache: Do not use cached OCR results from previous runs (_ocr directories).
 --unzip: Extract volumes in zip/cbz format in their original location.
---disable_html: Disable legacy HTML output. If True, acts as if --unzip is True.
+--legacy_html: Generate legacy HTML (default True). Enabling this also enables --unzip.
 --as_one_file: Applies only to legacy HTML. If False, generate separate CSS and JS files instead of embedding them in the HTML file.
 --version: Print the version of mokuro and exit.
 ```
